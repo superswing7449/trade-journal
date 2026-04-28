@@ -1,0 +1,14 @@
+services:
+  trade-journal:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: trade-journal
+    restart: unless-stopped
+    ports:
+      - "8080:3001"
+    volumes:
+      - ./data:/data
+      - ./frontend:/app/frontend:ro
+    environment:
+      - DB_PATH=/data/trades.db
